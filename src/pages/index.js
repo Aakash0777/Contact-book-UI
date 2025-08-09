@@ -14,7 +14,7 @@ export default function Home() {
   const [editingContact, setEditingContact] = useState(null);
   const [darkMode, setDarkMode] = useState(false);
 
-  // Dark mode load from localStorage
+
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
@@ -35,7 +35,7 @@ export default function Home() {
     }
   };
 
-  // Load contacts from localStorage when page loads
+  
   useEffect(() => {
     const storedContacts = localStorage.getItem('contacts');
     if (storedContacts) {
@@ -45,7 +45,7 @@ export default function Home() {
     }
   }, []);
 
-  // Save contacts to localStorage whenever contacts change
+  
   useEffect(() => {
     localStorage.setItem('contacts', JSON.stringify(contacts));
   }, [contacts]);
@@ -74,7 +74,7 @@ export default function Home() {
 
   const handleSave = (values) => {
     if (editingContact) {
-      // Edit mode
+      
       setContacts(
         contacts.map((c) =>
           c.id === editingContact.id ? { ...editingContact, ...values } : c
@@ -85,7 +85,7 @@ export default function Home() {
       }
       message.success('Contact updated successfully');
     } else {
-      // Add mode
+      
       const newContact = {
         id: Date.now(),
         avatar: `https://i.pravatar.cc/150?u=${values.email}`,
@@ -125,7 +125,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Add/Edit Contact Modal */}
+      
       <Modal
         title={editingContact ? 'Edit Contact' : 'Add Contact'}
         open={isModalVisible}

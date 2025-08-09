@@ -1,5 +1,5 @@
 import { Card, Avatar } from 'antd';
-import { motion } from 'framer-motion'; // ⬅️ Install: npm install framer-motion
+import { motion } from 'framer-motion'; 
 
 export default function ContactDetail({ contact }) {
   if (!contact) {
